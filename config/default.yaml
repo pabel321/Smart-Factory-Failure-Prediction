@@ -1,0 +1,25 @@
+project:
+  random_state: 42
+  experiment_name: smart-factory-predictive-maintenance
+
+data:
+  raw_csv: data/raw/ai4i2020.csv
+  test_size: 0.20
+  validation_size: 0.20
+
+training:
+  selection_metric: average_precision
+  prediction_threshold: 0.50
+  models:
+    - logistic_regression
+    - random_forest
+    - hist_gradient_boosting
+    - xgboost
+  multiclass_models:
+    - logistic_regression
+    - random_forest
+
+artifacts:
+  model_dir: models
+  report_dir: reports
+  mlflow_tracking_uri: file:./mlruns
